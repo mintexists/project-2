@@ -53,7 +53,7 @@ const LoginWindow = (props) => {
       <input id="user" type="text" name="username" placeholder="username"/>
       <label htmlFor="pass">Password: </label>
       <input id="pass" type="password" name="pass" placeholder="password"/>
-      <input class="formSubmit" type="submit" value="Sign In" />
+      <input className="formSubmit" type="submit" value="Sign In" />
     </form>
   )
 }
@@ -73,7 +73,7 @@ const SignupWindow = (props) => {
       <input id="pass" type="password" name="pass" placeholder="password"/>
       <label htmlFor="pass2">Repeat Password: </label>
       <input id="pass2" type="password" name="pass2" placeholder="password"/>
-      <input class="formSubmit" type="submit" value="Sign Up" />
+      <input className="formSubmit" type="submit" value="Sign Up" />
     </form>
   )
 }

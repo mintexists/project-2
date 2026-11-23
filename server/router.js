@@ -12,8 +12,8 @@ const router = (app) => {
 
   app.get('/logout', mid.requiresLogin, controllers.Account.logout)
 
-  app.get('/maker', mid.requiresLogin, controllers.Paste.makerPage);
-  // app.post('/maker', mid.requiresLogin, controllers.Domo.makeDomo)
+  app.get('/maker', mid.requiresLogin, controllers.Paste.pasterPage);
+  app.post('/maker', mid.requiresLogin, controllers.Paste.makePaste)
 
   app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage)
 }

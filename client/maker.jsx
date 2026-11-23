@@ -3,88 +3,84 @@ const React = require('react')
 const { useState, useEffect } = React
 const { createRoot } = require('react-dom/client')
 
-const handleDomo = (e, onDomoAdded) => {
+const handlePaste = (e, onPasteAdded) => {
   e.preventDefault();
   helper.hideError();
 
-  const name = e.target.querySelector('#domoName').value
-  const age = e.target.querySelector('#domoAge').value
+  const body = e.target.querySelector('#pasteBody').value
 
-  if (!name || !age) {
+  if (!body) {
     helper.handleError('All fields are required')
     return false
   }
 
-  helper.sendPost(e.target.action, {name, age}, onDomoAdded)
+  helper.sendPost(e.target.action, {body}, onPasteAdded)
   return false
 }
 
-const DomoForm = (props) => {
+const PasteForm = (props) => {
   return (
     <form
-      id="domoForm"
-      onSubmit={e => handleDomo(e, props.triggerReload)}
-      name="domoForm"
+      id="pasteForm"
+      onSubmit={e => handlePaste(e, props.triggerReload)}
+      name="pasteForm"
       action="/maker"
       method="POST"
-      className="domoForm"
+      className="pasteForm"
     >
-      <label htmlFor="name">Name: </label>
-      <input id="domoName" type="text" name="name" placeholder="Domo Name"/>
-      <label htmlFor="age">Age: </label>
-      <input id="domoAge" type="text" name="age" placeholder="Domo Age"/>
-      <input class="makeDomoSubmit" type="submit" value="Make Domo" />
+      <label htmlFor="body">Paste Body: </label>
+      <textarea id="pasteBody" name="body" placeholder="Paste Body"/>
+      <input class="makePasteSubmit" type="submit" value="Make Paste" />
     </form>
   )
 }
 
-const DomoList = (props) => {
-  const [domos, setDomos] = useState(props.domos)
+const PasteList = (props) => {
+  const [pastes, setPastes] = useState(props.pastes)
 
   useEffect(() => {
-    const loadDomosFromServer = async () => {
-      const response = await fetch('/getDomos')
+    const loadPastesFromServer = async () => {
+      const response = await fetch('/getPastes')
       const data = await response.json();
-      setDomos(data.domos)
+      setPastes(data.pastes)
     }
-    loadDomosFromServer()
-  }, [props.reloadDomos])
+    loadPastesFromServer()
+  }, [props.reloadPastes])
 
-  if (domos.length === 0) {
+  if (pastes.length === 0) {
     return (
-      <div className="domoList">
-        <h3 className='emptyDomo'>No Domos Yet!</h3>
+      <div className="pasteList">
+        <h3 className='emptyPaste'>No Pastes Yet!</h3>
       </div>
     )
   }
 
-  const domoNodes = domos.map(domo => {
+  const pasteNodes = pastes.map(paste => {
     return (
-      <div key={domo._id} className="domo">
-        <img src="/assets/img/domoface.jpeg" alt="domo face" className="domoFace"></img>
-        <h3 className="domoName">Name: {domo.name}</h3>
-        <h3 className="domoAge">Age: {domo.age}</h3>
+      <div key={paste._id} className="paste">
+        <h3 className="pasteName">ID: {paste._id}</h3>
+        <h3 className="pasteBody">Body: {paste.body}</h3>
       </div>
     )
   })
 
   return (
-    <div className="domoList">
-      {domoNodes}
+    <div className="pasteList">
+      {pasteNodes}
     </div>
   )
 }
 
 const App = () => {
-  const [reloadDomos, setReloadDomos] = useState(false)
+  const [reloadPastes, setReloadPastes] = useState(false)
 
   return (
     <div>
-      <div id="makeDomo">
-        <DomoForm triggerReload={() => setReloadDomos(!reloadDomos)} />
+      <div id="makePaste">
+        <PasteForm triggerReload={() => setReloadPastes(!reloadPastes)} />
       </div>
-      <div id="domos">
-        <DomoList domos={[]} reloadDomos={reloadDomos} />
+      <div id="pastes">
+        <PasteList pastes={[]} reloadPastes={reloadPastes} />
       </div>
     </div>
   )

@@ -1,10 +1,29 @@
+:root {
+    --accent: #EEC355;
+    --accent-lighter: oklch(from var(--accent) calc(l + .1) c h);
+    --accent-darker: oklch(from var(--accent) calc(l - .5) c h);
+
+    --accent-glow: rgb(from var(--accent) r g b / 0.5);
+
+    --background: #111;
+    --foreground: #eee;
+}
+
 html, body {
     height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    background-color:var(--background);
+    background: linear-gradient(45deg, var(--background), var(--accent-darker));
+    color: var(--foreground);
+    font-family: 'Courier New', Courier, monospace;
 }
+
+/* * {
+    filter: drop-shadow(var(--accent-glow) 0em 0em 2em);
+} */
 
 #logo {
     height: 40px;
@@ -17,7 +36,9 @@ html, body {
 nav {
     width: 100%;
     height: 50px;
-    background-color: #55acee;
+    background-color: var(--accent);
+
+    filter: drop-shadow(var(--accent-glow) 0em 0em 2em);
 }
 
 nav:nth-child(1) {
@@ -38,56 +59,64 @@ nav:nth-child(1) {
     text-decoration: none;
     padding: 5px;
     border-radius: 4px;
-    background-color: #55acee;
+    background-color: var(--accent);
     transition: background-color 0.4s ease;
 }
 
 .navlink a:hover {
     transition: background-color 0.8s ease;
-    background-color: #66bdff;
+    background-color: var(--accent-lighter);
 }
 
-.domoForm {
-    border: 2px solid #338acc;
-    height: 35px;
-    width: 700px;
-    margin-top:0px;
-    padding-top:10px;
-    background-color: #55acee;
+.pasteForm {
+    border: 2px solid var(--accent-darker);
+    width: calc(100% - 4ch);
+    margin: 2ch;
+    /* margin-top:0px; */
+    padding-top: 1em;
+    background-color: var(--accent);
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
+    filter: drop-shadow(var(--accent-glow) 0em 0em 2em);
 }
 
-.domoForm label {
+.pasteForm label {
     display: inline-block;
-    width: 75px;
-    margin-left: 10px;
+    margin-left: 2rch;
+    margin-block: 0;
     font-size: 1.2em;
-    float: left;
+    /* float: left; */
     color: white;
 }
 
-.domoForm input[type=text] {
-    float:left;
+.pasteForm textarea {
+    display: block;
+    width: calc(100% - 4rch);
+    margin: 2rch;
+    min-height: 10rlh;
 }
 
-.makeDomoSubmit {
+
+.makePasteSubmit {
+    display: block;
     transition: background-color 0.4s ease;
-    display: inline;
-    width: 90px;
-    background-color: #55acee;
+    /* display: inline; */
+    width: calc(100% - 4rch);
+    margin: 2rch;
+    font-size: large;
+    background-color: var(--accent);
     border-radius: 2px;
     color: white;
     text-decoration: none;
 }
 
-.makeDomoSubmit:link, .makeDomoSubmit:visited, .makeDomoSubmit:hover, .makeDomoSubmit:active {
+.makePasteSubmit:link, .makePasteSubmit:visited, .makePasteSubmit:hover, .makePasteSubmit:active {
     color: white;
 }
 
-.makeDomoSubmit:hover {
+.makePasteSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #338acc;
+    background-color: var(--accent-darker);
 }
 
 .mainForm {
@@ -118,9 +147,9 @@ nav:nth-child(1) {
     margin-top: 14px;
     font-size: 1.2em;
     width: 100px;
-    background-color: #55acee;
+    background-color: var(--accent);
     border-radius: 2px;
-    border-color: #66acee;
+    border-color: var(--accent-lighter);
     padding: 3px 0px;
     color: white;
     text-decoration: none;
@@ -132,7 +161,11 @@ nav:nth-child(1) {
 
 .formSubmit:hover {
     transition: background-color 0.4s ease;
-    background-color: #338acc;
+    background-color: var(--accent-darker);
+}
+
+form > * {
+    filter: drop-shadow(var(--accent-glow) 0em 0em 2em);
 }
 
 #user, #pass, #pass2 {
@@ -144,14 +177,14 @@ nav:nth-child(1) {
 
 #user:focus, #pass:focus, #pass2:focus {
     outline: none;
-    box-shadow: 0px 0px 1px 1px #55acee;
+    box-shadow: 0px 0px 1px 1px var(--accent);
 }
 
 .hidden {
     display: none;
 }
 
-#domoMessage {
+#pasteMessage {
     top: 250px;
     width: 250px;
     height: 650px;
@@ -161,7 +194,7 @@ nav:nth-child(1) {
     overflow: hidden;
 }
 
-#domoMessage h3 {
+#pasteMessage h3 {
     width: 200px;
     position: absolute;
     top: 0px;
@@ -181,7 +214,7 @@ nav:nth-child(1) {
     font-style: italic;
 }
 
-#domo {
+#paste {
     z-index: 225;
     margin-top: -20px;
     margin-left: 135px;
@@ -192,36 +225,38 @@ nav:nth-child(1) {
     transform: rotate(330deg);
 }
 
-#domos {
+#pastes {
     width: 40%;
     min-width: 400px;
-    border: 2px solid #55acee;
+    border: 2px solid var(--accent);
     border-radius: 4px;
     margin: 0 auto;
     margin-top: 100px;
 }
 
-.domo {
+.paste {
     width: 95%;
     margin: 0 auto;
     margin-top: 2px;
     margin-bottom: 2px;
-    border: 2px solid #55acee;
+    border: 2px solid var(--accent);
     border-radius: 4px;
-    background-color: #55acee;
+    background-color: var(--accent);
     padding: 10px;
     min-height:60px;
     overflow: hidden;
+
+    filter: drop-shadow(var(--accent-glow) 0em 0em 2em);
 }
 
-.domo:hover {
+.paste:hover {
     transition: border-color 0.2s ease-out;
     border-color: rgba(255,255,255, 0.8);
     transition: background-color 2.6s ease-out;
-    background-color: #66bfff;
+    background-color: var(--accent-lighter);
 }
 
-img.domoFace {
+img.pasteFace {
     margin-left: 25px;
     margin-right: 10px;
     height: 50px;
@@ -231,7 +266,7 @@ img.domoFace {
     float:left;
 }
 
-h3.emptyDomo {
+h3.emptyPaste {
     width: 400px;
     font-size: 1.5em;
     margin: 0 auto;
@@ -239,16 +274,12 @@ h3.emptyDomo {
     margin-top: 18px;
 }
 
-h3.domoName {
-    float:left;
-    width: 200px;
+h3.pasteBody {
     font-weight: bold;
-    padding-left: 65px;
     font-size: 1.5em;
 }
 
-h3.domoAge {
-    float:right;
+h3.pasteName {
     text-align: left;
     width: 100px;
     font-weight: bold;
@@ -256,10 +287,10 @@ h3.domoAge {
     font-size: 1.5em;
 }
 
-.domo:first-child {
+.paste:first-child {
     margin-top: 10px;
 }
 
-.domo:last-child {
+.paste:last-child {
     margin-bottom:10px;
 }

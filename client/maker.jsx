@@ -2,21 +2,71 @@ const helper = require('./helper.js')
 const React = require('react')
 const { useState, useEffect } = React
 const { createRoot } = require('react-dom/client')
+const _ = require('underscore')
 
 const handlePaste = (e, onPasteAdded) => {
   e.preventDefault();
   helper.hideError();
 
   const body = e.target.querySelector('#pasteBody').value
+  e.target.querySelector('#pasteBody').value = ''
+  const isPublic = e.target.querySelector('#pastePublic').checked
+  e.target.querySelector('#pastePublic').checked = false
+
 
   if (!body) {
     helper.handleError('All fields are required')
     return false
   }
 
-  helper.sendPost(e.target.action, {body}, onPasteAdded)
+  helper.sendPost(e.target.action, {body, public: isPublic}, onPasteAdded)
   return false
 }
+
+const handleMakePastePublic = (e, pasteID, onPasteAdded) => {
+  e.preventDefault();
+  helper.hideError();
+
+  const value = e.target.checked;
+
+  helper.sendPost('/changePastePublicity', {
+    id: pasteID,
+    value: value
+  }, onPasteAdded)
+  return false
+}
+
+const handleDeletePaste = (e, pasteID, onPasteAdded) => {
+  e.preventDefault();
+  helper.hideError();
+
+  helper.sendPost('/delete', {
+    id: pasteID,
+  }, onPasteAdded)
+  return false
+}
+
+const handleChangePassword = (e) => {
+  e.preventDefault();
+  helper.hideError();
+
+  const pass = e.target.querySelector("#pass").value
+  const pass2 = e.target.querySelector("#pass2").value
+
+  if (!pass || !pass2) {
+    helper.handleError('All fields are required')
+    return false
+  }
+
+  if (pass !== pass2) {
+    helper.handleError('Passwords do not match')
+    return false
+  }
+
+  helper.sendPost(e.target.action, {pass, pass2})
+  return false
+}
+
 
 const PasteForm = (props) => {
   return (
@@ -30,9 +80,36 @@ const PasteForm = (props) => {
     >
       <label htmlFor="body">Paste Body: </label>
       <textarea id="pasteBody" name="body" placeholder="Paste Body"/>
+      <label htmlFor="public">Public: </label>
+      <input type="checkbox" name="public" id="pastePublic" />
       <input class="makePasteSubmit" type="submit" value="Make Paste" />
     </form>
   )
+}
+
+const PasteDisplay = (props) => {
+  return (
+    <div key={props.paste._id} className="paste">
+      <h3 className="pasteName">
+        {props.paste.public ? <a href={`/paste/${props.paste._id}`}>ID: {props.paste._id}</a> : `ID: ${props.paste._id}`}
+      </h3>
+      <h3 className="pasteCreated">
+        Created: {new Date(props.paste.createdDate).toLocaleString()}
+      </h3>
+      <h3 className="pasteEdited">
+        Updated: {new Date(props.paste.updatedDate).toLocaleString()}
+      </h3>
+      <h3 className="pastePublic">Public: 
+        <input type="checkbox" name="public" checked={props.paste.public || false} onChange={e => handleMakePastePublic(e, props.paste._id, props.triggerReload)}/>
+      </h3>
+      <h3 className="pasteDelete">
+        <input type="button" value="Delete" onClick={e => handleDeletePaste(e, props.paste._id, props.triggerReload)}/>
+      </h3>
+      <h3 className="pasteBody">Body: 
+        <pre><code>{_.unescape(props.paste.body)}</code></pre>
+      </h3>
+    </div>
+  );
 }
 
 const PasteList = (props) => {
@@ -56,18 +133,32 @@ const PasteList = (props) => {
   }
 
   const pasteNodes = pastes.map(paste => {
-    return (
-      <div key={paste._id} className="paste">
-        <h3 className="pasteName">ID: {paste._id}</h3>
-        <h3 className="pasteBody">Body: {paste.body}</h3>
-      </div>
-    )
+    return <PasteDisplay paste={paste} triggerReload={props.triggerReload}/>
   })
 
   return (
     <div className="pasteList">
       {pasteNodes}
     </div>
+  )
+}
+
+const ResetPasswordWindow = (props) => {
+  return (
+    <form 
+      id="loginForm" 
+      name="loginForm" 
+      onSubmit={handleChangePassword}
+      action="/changePassword" 
+      method="POST" 
+      className="mainForm">
+      <label htmlFor="pass">Password: </label>
+      <input id="pass" type="password" name="pass" placeholder="password"/>
+      <label htmlFor="pass2">Repeat Password: </label>
+      <input id="pass2" type="password" name="pass2" placeholder="password"/>
+      <input className="formSubmit" type="submit" value="Change Password" />
+      <input className="formSubmit" type="button" value="Cancel" onClick={() => window.location.reload()}></input>
+    </form>
   )
 }
 
@@ -80,14 +171,23 @@ const App = () => {
         <PasteForm triggerReload={() => setReloadPastes(!reloadPastes)} />
       </div>
       <div id="pastes">
-        <PasteList pastes={[]} reloadPastes={reloadPastes} />
+        <PasteList pastes={[]} reloadPastes={reloadPastes} triggerReload={() => setReloadPastes(!reloadPastes)}/>
       </div>
     </div>
   )
 }
 
 const init = () => {
+  const changePasswordButton = document.getElementById('changePasswordButton')
+
   const root = createRoot(document.getElementById('app'))
+
+  changePasswordButton.addEventListener('click', e => {
+    e.preventDefault()
+    root.render( <ResetPasswordWindow /> )
+    return false
+  })
+
   root.render(<App/>)
 }
 

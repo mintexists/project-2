@@ -15,6 +15,11 @@ const PasteSchema = new mongoose.Schema({
     required: true,
     ref: 'Account'
   },
+  public: {
+    type: Boolean,
+    required: true,
+    default: false
+  },
   createdDate: {
     type: Date,
     default: Date.now
@@ -33,6 +38,7 @@ const PasteSchema = new mongoose.Schema({
 PasteSchema.statics.toAPI = (doc) => ({
   id: doc._id.toString(),
   body: doc.body,
+  public: doc.public,
   createdDate: doc.createdDate,
   updatedDate: doc.updatedDate
 })

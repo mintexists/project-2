@@ -1,5 +1,4 @@
 const models = require('../models');
-const AccountModel = require('../models/Account');
 const Account = models.Account;
 
 const loginPage = (req, res) => {

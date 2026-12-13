@@ -67,6 +67,13 @@ const handleChangePassword = (e) => {
   return false
 }
 
+const handleChangeLimit = e => {
+  e.preventDefault();
+  helper.hideError();
+
+
+}
+
 
 const PasteForm = (props) => {
   return (
@@ -162,11 +169,36 @@ const ResetPasswordWindow = (props) => {
   )
 }
 
+const AccountStatus = (props) => {
+  return (
+    <>
+      <form
+        id="limitForm"
+        name="limitForm"
+        onSubmit={handleChangeLimit}
+        action="/changeLimit"
+        method="POST"
+      >
+        <label htmlFor="limit">Limit: </label>
+        <select name="limit" id="limit">
+          <option value="1">1 Paste</option>
+          <option value="10">10 Pastes</option>
+          <option value="100">100 Pastes</option>
+        </select>
+        <input type="submit" value="Submit" />
+      </form>
+    </>
+  )
+}
+
 const App = () => {
   const [reloadPastes, setReloadPastes] = useState(false)
 
   return (
     <div>
+      <div id="accountInfo">
+        <AccountStatus> </AccountStatus>
+      </div>
       <div id="makePaste">
         <PasteForm triggerReload={() => setReloadPastes(!reloadPastes)} />
       </div>
@@ -189,6 +221,8 @@ const init = () => {
   })
 
   root.render(<App/>)
+
+  console.log(window)
 }
 
 window.onload = init

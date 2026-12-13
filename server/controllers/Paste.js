@@ -45,6 +45,16 @@ const makePaste = async (req, res) => {
   }
 
   try {
+    const pasteCount = await Paste.countDocuments({owner: req.session.account._id})
+    if (pasteCount > req.session.account.pasteLimit) {
+      return res.status(500).json({ error: 'Paste Limit Reached' })
+    }
+  } catch (err) {
+    console.log(err)
+    return res.status(500).json({ error: 'An error occurred making paste!' })
+  }
+
+  try {
     const newPaste = new Paste(pasteData)
     await newPaste.save()
     // return res.json({ redirect: '/maker' })

@@ -27,6 +27,8 @@ const router = (app) => {
 
   app.get('/pasteLimit', mid.requiresLogin, controllers.Account.getPasteLimit);
   app.post('/pasteLimit', mid.requiresLogin, controllers.Account.setPasteLimit)
+
+  app.get('*err404', (req, res) => res.redirect('/'))
 }
 
 module.exports = router;

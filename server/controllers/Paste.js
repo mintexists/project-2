@@ -73,7 +73,16 @@ const changePastePublicity = async (req, res) => {
 }
 
 const deletePaste = async (req, res) => {
-
+  try {
+    const doc = await Paste.deleteOne({owner: req.session.account._id, _id: req.body.id}).exec()
+    if (doc.deletedCount != 1) {
+      throw new Error('No document was deleted')
+    }
+    return res.status(201).json({})
+  } catch (err) {
+    console.log(err)
+    return res.status(500).json({ error: 'An error occurred deleting paste!' })
+  }
 }
 
 module.exports = {

@@ -1,4 +1,5 @@
-const models = require('../models')
+const models = require('../models');
+const AccountModel = require('../models/Account');
 const Account = models.Account;
 
 const loginPage = (req, res) => {
@@ -84,10 +85,30 @@ const changePassword = async (req, res) => {
   }
 }
 
+const getPasteLimit = async (req, res) => {
+  return res.status(200).json({pasteLimit: req.session.account.pasteLimit});
+}
+
+const setPasteLimit = async (req, res) => {
+  if (!req.body.pasteLimit) {
+    return res.status(400).json({ error: 'pasteLimit is required' })
+  }
+
+  try {
+    await Account.updateOne({_id: req.session.account._id}, {pasteLimit: req.body.pasteLimit})
+    req.session.account.pasteLimit = req.body.pasteLimit
+    return res.status(201).json({pasteLimit: +req.body.pasteLimit})
+  } catch (err) {
+    console.log(err)
+  }
+}
+
 module.exports = {
   loginPage, 
   login,
   logout,
   signup,
-  changePassword
+  changePassword,
+  getPasteLimit,
+  setPasteLimit
 }

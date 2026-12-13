@@ -24,6 +24,9 @@ const router = (app) => {
   app.post('/changePastePublicity', mid.requiresSecure, mid.requiresLogin, controllers.Paste.changePastePublicity)
   
   app.post('/delete', mid.requiresSecure, mid.requiresLogin, controllers.Paste.deletePaste)
+
+  app.get('/pasteLimit', mid.requiresLogin, controllers.Account.getPasteLimit);
+  app.post('/pasteLimit', mid.requiresLogin, controllers.Account.setPasteLimit)
 }
 
 module.exports = router;

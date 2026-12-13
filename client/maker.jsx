@@ -67,11 +67,13 @@ const handleChangePassword = (e) => {
   return false
 }
 
-const handleChangeLimit = e => {
+const handleChangeLimit = (e, onChanged) => {
   e.preventDefault();
   helper.hideError();
 
+  const pasteLimit = e.target.querySelector('#pasteLimit').value
 
+  helper.sendPost(e.target.action, {pasteLimit}, onChanged)
 }
 
 
@@ -170,21 +172,24 @@ const ResetPasswordWindow = (props) => {
 }
 
 const AccountStatus = (props) => {
+  const [pasteLimit, setPasteLimit] = useState(props.pasteLimit)
+
+  useEffect(() => {
+    fetch('/pasteLimit').then(r => r.json()).then(r => setPasteLimit(r.pasteLimit))
+  }, [])
+
   return (
     <>
+      <h3>Account Paste Limit: {pasteLimit} (dev tool)</h3>
       <form
         id="limitForm"
         name="limitForm"
-        onSubmit={handleChangeLimit}
-        action="/changeLimit"
+        onSubmit={e => handleChangeLimit(e, v => setPasteLimit(v.pasteLimit))}
+        action="/pasteLimit"
         method="POST"
       >
-        <label htmlFor="limit">Limit: </label>
-        <select name="limit" id="limit">
-          <option value="1">1 Paste</option>
-          <option value="10">10 Pastes</option>
-          <option value="100">100 Pastes</option>
-        </select>
+        <label htmlFor="pasteLimit">Limit: </label>
+        <input type="number" name="pasteLimit" id="pasteLimit" min={0} max={100} defaultValue={pasteLimit} />
         <input type="submit" value="Submit" />
       </form>
     </>

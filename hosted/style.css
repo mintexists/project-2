@@ -9,6 +9,7 @@ body {
     margin: 0;
 
     /* background: radial-gradient(in oklab, #333 0%, #111 100%) #222; */
+    background: linear-gradient(oklch(from lightblue calc(l - .5) calc(c + .05) calc(h + 45)) 0%, oklch(from lightblue calc(l - .5) calc(c + .05) h) 33%, oklch(from lightblue calc(l - .05) calc(c + .03) h)), lightskyblue;
     background-attachment: fixed;
 
     display: grid;
@@ -28,13 +29,13 @@ nav {
     margin-bottom: 3rem;
 
     display: flex;
-    align-items: stretch;
+    align-items: center;
     gap: 1ch;
 
-    font-size: 3em;
+    font-size: x-large;
 
     img {
-        height: 1lh;
+        height: 1.5lh;
     }
 
     .navlink {

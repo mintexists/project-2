@@ -1,0 +1,155 @@
+● What is the purpose of your application? What does it do?
+  This is a pastebin app, where users can save snippets of text, and optionally share them with the world. 
+
+● How are you using React?
+  I am using React for the main UI, essentially everything except for the nav bar. 
+  ○ What components do you have?
+    PasteForm
+    PasteDisplay
+    PasteList
+    AccountStatus
+    ResetPasswordWindow
+
+● What data are you storing in MongoDB?
+  I am storing the user accounts and their pastes in MongoDB. User accounts also store a number that limits how many pastes they can create.
+
+● What is your profit model?
+  The profit model is to have users pay money to store pastes.
+
+● What went right in the development of this project?
+  I feel like I made a good css theme, and created a good codebase.
+
+● What went wrong in the development of this project?
+  I have horrible time management!
+
+● What did you learn while developing this project?
+  I am not doing enough to help my horrible time management!
+
+● If you were to continue, what would you do to improve your application?
+  I would add encryption to stored pastes and add file uploads. I would also like to refine the permission system to have password-locked pastes 
+
+● If you went above and beyond, how did you do so?
+  I dont think I did
+
+● Did you build on DomoMaker or a class example? If so, what did you start from?
+  I based my project on DomoMaker
+
+● If you used any borrowed code or code fragments, where did you get them from?
+What do the code fragments do? Where are they in your code?
+  I borrowed the css styling for the message popups
+
+● Did you use an AI tool for anything? If so, what for? Keep your prompts and what
+it gave you.
+  I only used AI tools to generate the API documentation that follows. I made sure to check that everything was correct. The prompt I gave it was the Endpoint Documentation instructions and example from the project 2 pdf.
+
+Endpoint Documentation
+
+POST request bodies may be sent as JSON or URL-encoded form data. For GET routes,
+Express also responds to HEAD requests automatically. Middleware names refer to
+the server middleware: Requires Secure redirects to HTTPS in production (and is
+bypassed in development), Requires Login redirects unauthenticated users to /,
+and Requires Logout redirects signed-in users to /maker.
+
+URL: /getPastes
+Supported Methods: GET, HEAD
+Middleware: Requires Login
+Query/Body Params: None
+Description: Retrieves the signed-in user's pastes, including each paste's ID,
+body, public status, and creation/update dates.
+Return Type(s): JSON object with a pastes array.
+
+URL: /login
+Supported Methods: GET, HEAD, POST
+Middleware: GET: Requires Secure, Requires Logout. POST: Requires Secure,
+Requires Logout.
+Query/Body Params: POST body requires username and pass.
+Description: GET renders the login page. POST authenticates the user and
+establishes a session; on success it returns a redirect path. Missing fields
+return a 400 JSON error; invalid credentials return a 401 JSON error.
+Return Type(s): GET returns HTML. POST returns JSON, including { "redirect":
+"/maker" } on success.
+
+URL: /signup
+Supported Methods: POST
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: Body requires username, pass, and pass2 (password
+confirmation).
+Description: Creates an account, signs the new account in, and returns a path
+for the client to navigate to. The username must meet the account model's
+1-16 character rule (letters, numbers, underscores, hyphens, and periods).
+Return Type(s): JSON; success includes { "redirect": "/maker" }, and errors
+include a message.
+
+URL: /changePassword
+Supported Methods: POST
+Middleware: Requires Secure, Requires Login
+Query/Body Params: Body requires pass and pass2 (password confirmation).
+Description: Changes the signed-in user's password, destroys the current
+session, and redirects to /. Validation and server errors return JSON errors.
+Return Type(s): Redirect on success; JSON error on failure.
+
+URL: /logout
+Supported Methods: GET, HEAD
+Middleware: Requires Login
+Query/Body Params: None
+Description: Destroys the signed-in user's session and redirects to /.
+Return Type(s): Redirect.
+
+URL: /maker
+Supported Methods: GET, HEAD, POST
+Middleware: GET: Requires Login. POST: Requires Login.
+Query/Body Params: POST body requires body (paste text); public is also
+accepted to set whether the paste is public.
+Description: GET renders the paste-making application. POST creates a paste
+owned by the signed-in user. Missing paste text returns a 400 JSON error.
+Return Type(s): GET returns HTML. POST returns the created paste as JSON with
+status 201, or a JSON error.
+
+URL: /
+Supported Methods: GET, HEAD
+Middleware: Requires Secure, Requires Logout
+Query/Body Params: None
+Description: Renders the login page for signed-out users.
+Return Type(s): HTML.
+
+URL: /paste/:pasteID
+Supported Methods: GET, HEAD
+Middleware: None
+Query/Body Params: URL parameter pasteID (the ID of a public paste).
+Description: Retrieves a public paste by ID. Private or nonexistent pastes
+return a JSON error.
+Return Type(s): JSON paste object with its ID, body, public status, and
+creation/update dates.
+
+URL: /changePastePublicity
+Supported Methods: POST
+Middleware: Requires Secure, Requires Login
+Query/Body Params: Body requires id (paste ID) and value (new public status).
+Description: Changes the public/private status of a paste owned by the signed-in
+user.
+Return Type(s): Empty JSON object on success; JSON error on failure.
+
+URL: /delete
+Supported Methods: POST
+Middleware: Requires Secure, Requires Login
+Query/Body Params: Body requires id (paste ID).
+Description: Deletes the specified paste if it belongs to the signed-in user.
+Return Type(s): Empty JSON object on success; JSON error on failure.
+
+URL: /pasteLimit
+Supported Methods: GET, HEAD, POST
+Middleware: GET: Requires Login. POST: Requires Login.
+Query/Body Params: POST body requires pasteLimit (the account's new paste
+limit).
+Description: GET retrieves the signed-in user's paste limit. POST updates the
+limit.
+Return Type(s): GET returns JSON with pasteLimit. POST returns JSON with the
+updated pasteLimit and status 201. A missing pasteLimit returns a 400 JSON
+error; a database error is logged but does not currently send a response.
+
+URL: *err404 (catch-all)
+Supported Methods: GET, HEAD
+Middleware: None
+Query/Body Params: None
+Description: Redirects unmatched GET requests to /.
+Return Type(s): Redirect.

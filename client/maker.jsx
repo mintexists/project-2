@@ -98,7 +98,10 @@ const PasteForm = (props) => {
 
 const PasteDisplay = (props) => {
   return (
-    <div key={props.paste._id} className="paste">
+    <div key={props.paste._id} className="paste cloud" style={{
+      animationDuration: `${4 + 2 * (2 * Math.random() - 1)}s`,
+      animationDelay: `-${3 + 2 * (2 * Math.random() - 1)}s`,
+    }}>
       <h3 className="pasteName">
         {props.paste.public ? <a href={`/paste/${props.paste._id}`}>ID: {props.paste._id}</a> : `ID: ${props.paste._id}`}
       </h3>
@@ -201,10 +204,11 @@ const App = () => {
 
   return (
     <div>
-      <div id="accountInfo">
+      <div id="accountInfo" class="cloud">
         <AccountStatus> </AccountStatus>
       </div>
-      <div id="makePaste">
+      <div id="makePaste" class="cloud">
+        <h2>Create New Paste</h2>
         <PasteForm triggerReload={() => setReloadPastes(!reloadPastes)} />
       </div>
       <div id="pastes">
